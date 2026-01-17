@@ -1,0 +1,44 @@
+# Corporate Internal Broadcasting
+# For company announcements, training, events
+
+settings:
+  work_dir: /var/itsptv
+  log_level: info
+
+channels:
+  - name: corporate-tv
+    rtmp_port: 1935
+    rtmp_app: live
+    rtmp_key: corporate
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 2500k
+    audio_bitrate: 128k
+    resolution: 1920x1080
+    framerate: 30
+    mode: lan+wan
+    auto_restart: true
+    outputs:
+      - type: udp
+        url: udp://239.255.3.1:5000
+      - type: hls
+        url: hls/corporate-tv/playlist.m3u8
+        options:
+          hls_time: '4'
+          hls_list_size: '10'
+
+  - name: training
+    rtmp_port: 1936
+    rtmp_app: live
+    rtmp_key: training
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 1500k
+    audio_bitrate: 96k
+    resolution: 1280x720
+    framerate: 30
+    mode: wan
+    auto_restart: true
+    outputs:
+      - type: hls
+        url: hls/training/playlist.m3u8

@@ -1,0 +1,119 @@
+# ISP IPTV Service Configuration
+# Multi-channel IPTV for internet service providers
+
+settings:
+  work_dir: /var/itsptv
+  log_level: info
+  web_ui_port: 8080
+
+channels:
+  - name: channel1
+    rtmp_port: 1935
+    rtmp_app: live
+    rtmp_key: ch1
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 3500k
+    audio_bitrate: 192k
+    resolution: 1920x1080
+    framerate: 30
+    mode: lan+wan
+    auto_restart: true
+    outputs:
+      - type: udp
+        url: udp://239.255.10.1:5000
+      - type: hls
+        url: hls/channel1/playlist.m3u8
+        options:
+          hls_time: '2'
+          hls_list_size: '5'
+
+  - name: channel2
+    rtmp_port: 1936
+    rtmp_app: live
+    rtmp_key: ch2
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 3500k
+    audio_bitrate: 192k
+    resolution: 1920x1080
+    framerate: 30
+    mode: lan+wan
+    auto_restart: true
+    outputs:
+      - type: udp
+        url: udp://239.255.10.2:5001
+      - type: hls
+        url: hls/channel2/playlist.m3u8
+```
+
+**`examples/obs-settings.txt`**:
+```
+OBS Studio Configuration for ItsPTV
+===================================
+
+1. STREAM SETTINGS
+------------------
+Settings → Stream
+- Service: Custom
+- Server: rtmp://YOUR_SERVER_IP:1935/live
+- Stream Key: news (or your channel name)
+
+2. OUTPUT SETTINGS
+------------------
+Settings → Output → Streaming
+- Output Mode: Advanced
+- Encoder: x264 or NVENC H.264
+- Rate Control: CBR
+- Bitrate: 2500 Kbps (match your channel config)
+- Keyframe Interval: 2
+- CPU Usage Preset: veryfast
+- Profile: main
+- Tune: zerolatency
+
+3. VIDEO SETTINGS
+-----------------
+Settings → Video
+- Base Resolution: 1920x1080
+- Output Resolution: 1920x1080 (match your channel)
+- Downscale Filter: Lanczos
+- FPS: 30 (or 60 for sports)
+
+4. AUDIO SETTINGS
+-----------------
+Settings → Audio
+- Sample Rate: 48 kHz
+- Channels: Stereo
+
+Settings → Output → Audio
+- Audio Bitrate: 128 (match your channel)
+
+5. ADVANCED SETTINGS
+--------------------
+Settings → Advanced
+- Process Priority: High
+- Network Buffering: Disabled
+
+6. EXAMPLE CONFIGURATIONS
+-------------------------
+
+HD 1080p30 (News/General):
+- Resolution: 1920x1080
+- FPS: 30
+- Video Bitrate: 2500 kbps
+- Audio Bitrate: 128 kbps
+- Encoder: x264 veryfast
+
+HD 1080p60 (Sports):
+- Resolution: 1920x1080
+- FPS: 60
+- Video Bitrate: 4000 kbps
+- Audio Bitrate: 192 kbps
+- Encoder: NVENC (if available)
+
+HD 720p30 (Economy):
+- Resolution: 1280x720
+- FPS: 30
+- Video Bitrate: 1500 kbps
+- Audio Bitrate: 96 kbps
+- Encoder: x264 ultrafast

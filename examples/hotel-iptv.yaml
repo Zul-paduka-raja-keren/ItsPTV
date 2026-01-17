@@ -1,0 +1,56 @@
+# Hotel IPTV Configuration
+# Multiple channels for hotel room distribution
+
+settings:
+  work_dir: /var/itsptv
+  log_level: info
+  web_ui_port: 8080
+
+channels:
+  - name: lobby
+    rtmp_port: 1935
+    rtmp_app: live
+    rtmp_key: lobby
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 2000k
+    audio_bitrate: 128k
+    resolution: 1920x1080
+    framerate: 30
+    mode: lan
+    auto_restart: true
+    outputs:
+      - type: udp
+        url: udp://239.255.2.1:5000
+
+  - name: pool
+    rtmp_port: 1936
+    rtmp_app: live
+    rtmp_key: pool
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 1500k
+    audio_bitrate: 96k
+    resolution: 1280x720
+    framerate: 30
+    mode: lan
+    auto_restart: true
+    outputs:
+      - type: udp
+        url: udp://239.255.2.2:5001
+
+  - name: restaurant
+    rtmp_port: 1937
+    rtmp_app: live
+    rtmp_key: restaurant
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 1500k
+    audio_bitrate: 96k
+    resolution: 1280x720
+    framerate: 30
+    mode: lan
+    auto_restart: true
+    outputs:
+      - type: udp
+        url: udp://239.255.2.3:5002

@@ -1,0 +1,179 @@
+# ItsPTV Configuration File
+# Production-ready IPTV broadcasting platform
+
+settings:
+  # Working directory for HLS segments and logs
+  work_dir: /var/itsptv
+  
+  # Logging level: debug, info, warning, error
+  log_level: info
+  
+  # Web UI port
+  web_ui_port: 8080
+  
+  # Generate master M3U playlist
+  master_playlist_enabled: true
+
+# Channel Definitions
+channels:
+  # News Channel - Full HD, 30fps, LAN+WAN
+  - name: news
+    rtmp_port: 1935
+    rtmp_app: live
+    rtmp_key: news
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 2500k
+    audio_bitrate: 128k
+    resolution: 1920x1080
+    framerate: 30
+    mode: lan+wan
+    auto_restart: true
+    max_restart_attempts: 5
+    outputs:
+      # UDP multicast for LAN IPTV
+      - type: udp
+        url: udp://239.255.1.1:5000
+        options: {}
+      # HLS for WAN/internet delivery
+      - type: hls
+        url: hls/news/playlist.m3u8
+        options:
+          hls_time: '2'
+          hls_list_size: '5'
+
+  # Sports Channel - Full HD, 60fps, High bitrate
+  - name: sports
+    rtmp_port: 1936
+    rtmp_app: live
+    rtmp_key: sports
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 3500k
+    audio_bitrate: 192k
+    resolution: 1920x1080
+    framerate: 60
+    mode: lan+wan
+    auto_restart: true
+    max_restart_attempts: 5
+    outputs:
+      - type: udp
+        url: udp://239.255.1.2:5001
+        options: {}
+      - type: hls
+        url: hls/sports/playlist.m3u8
+        options:
+          hls_time: '1'      # Lower latency for live sports
+          hls_list_size: '3'
+
+  # Events Channel - HD, 30fps, WAN only
+  - name: events
+    rtmp_port: 1937
+    rtmp_app: live
+    rtmp_key: events
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 1500k
+    audio_bitrate: 96k
+    resolution: 1280x720
+    framerate: 30
+    mode: wan
+    auto_restart: true
+    max_restart_attempts: 3
+    outputs:
+      - type: hls
+        url: hls/events/playlist.m3u8
+        options:
+          hls_time: '4'
+          hls_list_size: '10'
+
+  # Corporate Channel - HD, efficient encoding
+  - name: corporate
+    rtmp_port: 1938
+    rtmp_app: live
+    rtmp_key: corporate
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 1200k
+    audio_bitrate: 96k
+    resolution: 1280x720
+    framerate: 25
+    mode: lan
+    auto_restart: true
+    max_restart_attempts: 5
+    outputs:
+      - type: udp
+        url: udp://239.255.1.4:5003
+        options: {}
+
+  # Music Channel - Audio focus
+  - name: music
+    rtmp_port: 1939
+    rtmp_app: live
+    rtmp_key: music
+    video_codec: libx264
+    audio_codec: aac
+    video_bitrate: 800k
+    audio_bitrate: 192k
+    resolution: 1280x720
+    framerate: 30
+    mode: lan+wan
+    auto_restart: true
+    max_restart_attempts: 5
+    outputs:
+      - type: udp
+        url: udp://239.255.1.5:5004
+        options: {}
+      - type: hls
+        url: hls/music/playlist.m3u8
+        options:
+          hls_time: '6'
+          hls_list_size: '10'
+
+# OBS/vMix Ingest URLs:
+# ----------------------
+# news:      rtmp://<server-ip>:1935/live/news
+# sports:    rtmp://<server-ip>:1936/live/sports
+# events:    rtmp://<server-ip>:1937/live/events
+# corporate: rtmp://<server-ip>:1938/live/corporate
+# music:     rtmp://<server-ip>:1939/live/music
+
+# Playback URLs:
+# --------------
+# Master Playlist: http://<server-ip>:8080/master.m3u
+# News HLS:        http://<server-ip>:8080/hls/news/playlist.m3u8
+# Sports HLS:      http://<server-ip>:8080/hls/sports/playlist.m3u8
+# News UDP:        udp://@239.255.1.1:5000
+# Sports UDP:      udp://@239.255.1.2:5001
+
+# Video Codec Options:
+# -------------------
+# libx264        - Software H.264 encoding (best compatibility)
+# h264_nvenc     - NVIDIA GPU encoding (requires CUDA)
+# h264_qsv       - Intel Quick Sync encoding
+# h264_vaapi     - VA-API hardware encoding (Linux)
+
+# Audio Codec Options:
+# -------------------
+# aac            - Built-in AAC encoder
+# libfdk_aac     - High-quality AAC (requires compilation)
+
+# Mode Options:
+# -------------
+# lan       - UDP multicast only
+# wan       - HLS/RTMP only
+# lan+wan   - Both UDP and HLS outputs
+
+# Resolution Presets:
+# ------------------
+# 1920x1080  - Full HD (1080p)
+# 1280x720   - HD (720p)
+# 854x480    - SD (480p)
+# 640x360    - Low quality
+
+# Bitrate Guidelines:
+# ------------------
+# 1080p@60fps: 4000-6000k video, 192k audio
+# 1080p@30fps: 2500-4000k video, 128-192k audio
+# 720p@30fps:  1200-2500k video, 96-128k audio
+# 480p@30fps:  500-1200k video, 64-96k audio

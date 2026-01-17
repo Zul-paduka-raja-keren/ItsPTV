@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  itsptv:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: itsptv
+    hostname: itsptv
+    restart: unless-stopped
+    
+    # Network configuration
+    network_mode: host  # Required for UDP multicast on LAN
+    
+    # Alternative bridge network configuration (comment out network_mode above)
+    # networks:
+    #   - itsptv_network
+    # ports:
+    #   - "1935-1945:1935-1945"  # RTMP ingest
+    #   - "8080:8080"            # HTTP/HLS
+    
+    # Volumes
+    volumes:
+      - itsptv_data:/var/itsptv
+      - itsptv_config:/etc/itsptv
+      - ./logs:/var/log/itsptv
+    
+    # Environment variables
+    environment:
+      - ITSPTV_CONFIG=/etc/itsptv/config.yaml
+      - ITSPTV_WORK_DIR=/var/itsptv
+      - ITSPTV_LOG_LEVEL=info
+      - TZ=UTC
+    
+    # Resource limits (adjust based on number of channels)
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 4G
+        reservations:
+          cpus: '2.0'
+          memory: 2G
+    
+    # Enable multicast routing (for LAN UDP)
+    cap_add:
+      - NET_ADMIN
+    
+    # Security
+    security_opt:
+      - no-new-privileges:true
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# Alternative network configuration (if not using host mode)
+# networks:
+#   itsptv_network:
+#     driver: bridge
+#     ipam:
+#       config:
+#         - subnet: 172.20.0.0/16
+
+volumes:
+  itsptv_data:
+    driver: local
+  itsptv_config:
+    driver: local

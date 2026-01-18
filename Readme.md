@@ -40,17 +40,17 @@ ItsPTV is a production-ready, Python-based IPTV broadcasting platform that inges
          ▼
 ┌─────────────────────────────────────┐
 │        ItsPTV Core Engine           │
-│  ┌──────────────────────────────┐  │
-│  │  Python Controller           │  │
-│  │  - Process Management        │  │
-│  │  - Health Monitoring         │  │
-│  │  - Auto-restart              │  │
-│  └──────────┬───────────────────┘  │
+│  ┌──────────────────────────────┐   │
+│  │  Python Controller           │   │
+│  │  - Process Management        │   │
+│  │  - Health Monitoring         │   │
+│  │  - Auto-restart              │   │
+│  └──────────┬───────────────────┘   │
 │             ▼                       │
-│  ┌──────────────────────────────┐  │
-│  │  FFmpeg Transcoding          │  │
-│  │  (One per channel)           │  │
-│  └──────────┬───────────────────┘  │
+│  ┌──────────────────────────────┐   │
+│  │  FFmpeg Transcoding          │   │
+│  │  (One per channel)           │   │
+│  └──────────┬───────────────────┘   │
 └─────────────┼───────────────────────┘
               │
         ┌─────┴─────┐
@@ -757,5 +757,6 @@ sudo iptables -A INPUT -d 239.0.0.0/8 -j ACCEPT
 MIT License - See LICENSE file for details
 
 ---
+
 
 **ItsPTV** - Stream Once. Deliver Everywhere.

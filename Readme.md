@@ -4,6 +4,9 @@
 
 ItsPTV is a production-ready, Python-based IPTV broadcasting platform that ingests live streams from professional broadcasting software (OBS, vMix, Wirecast) and delivers them over LAN and/or WAN to IPTV clients.
 
+[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 ## 🎯 Key Features
 
 - **Multi-Channel Support**: Unlimited independent channels, each with isolated FFmpeg processes
@@ -760,3 +763,4 @@ MIT License - See LICENSE file for details
 
 
 **ItsPTV** - Stream Once. Deliver Everywhere.
+

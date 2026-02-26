@@ -1,0 +1,2 @@
+[console_scripts]
+itsptv = cli.main:cli

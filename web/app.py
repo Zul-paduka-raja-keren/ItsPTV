@@ -27,8 +27,8 @@ app = FastAPI(
 
 # Global engine instance
 engine: Optional[ItsPTVEngine] = None
-config_path: str = "/etc/itsptv/config.yaml"
-work_dir: str = "/var/itsptv"
+config_path: str = ""
+work_dir: str = ""
 
 
 # Pydantic models
@@ -442,6 +442,17 @@ def get_dashboard_html() -> str:
 </html>
     """
 
+@app.on_event("startup")
+async def startup_event():
+    import os
+    try:
+        actual_config = "C:\\itsptv\\config.yaml" if os.name == 'nt' else "/etc/itsptv/config.yaml"
+        actual_workdir = "C:\\itsptv" if os.name == 'nt' else "/var/itsptv"
+        
+        init_engine(actual_config, actual_workdir)
+        logger.info("✓ Engine initialized successfully")
+    except Exception as e:
+        logger.warning(f"Could not initialize engine: {e}")
 
 # Run with: uvicorn web.app:app --host 0.0.0.0 --port 8080
 if __name__ == "__main__":
